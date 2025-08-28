@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola | Taste the Feeling</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2.5rem;
+            color: #F40009;
+            text-decoration: none;
+        }
+        
+        nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #F40009;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 0.5s;
+        }
+        
+        .bottle-container {
+            margin: 3rem 0;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .bottle {
+            height: 70vh;
+            max-height: 600px;
+            transition: transform 0.5s ease;
+        }
+        
+        .bottle-label {
+            position: absolute;
+            top: 33%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            opacity: 1;
+            transition: all 0.4s ease;
+        }
+        
+        .bottle-cap {
+            position: absolute;
+            top: 11%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15%;
+            opacity: 1;
+            transition: all 0.4s ease;
+        }
+        
+        .bottle-container:hover .bottle {
+            transform: scale(1.02);
+        }
+        
+        .glow .bottle-label,
+        .glow .bottle-cap {
+            filter: brightness(1.5) drop-shadow(0 0 8px rgba(244, 0, 9, 0.7));
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #F40009;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(244, 0, 9, 0.3);
+            border: 2px solid #F40009;
+        }
+        
+        .cta-button:hover {
+            background-color: white;
+            color: #F40009;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 0, 9, 0.4);
+        }
+        
+        .cta-button:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(244, 0, 9, 0.3);
+        }
+        
+        /* Story Section */
+        .story {
+            padding: 8rem 2rem;
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+        
+        .story-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .story h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+        }
+        
+        .story p {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        
+        .product-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .product-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-image:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 8rem 2rem;
+            text-align: center;
+            background-color: white;
+        }
+        
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+        }
+        
+        .store-locator {
+            display: inline-flex;
+            align-items: center;
+            background-color: #F40009;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .store-locator:hover {
+            background-color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+        
+        .store-locator i {
+            margin-right: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background-color: #1a1a1a;
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav a {
+                margin-left: 1.5rem;
+            }
+            
+            .bottle {
+                height: 50vh;
+            }
+            
+            .story, .contact {
+                padding: 5rem 1.5rem;
+            }
+            
+            .product-showcase {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav {
+                margin-top: 1rem;
+            }
+            
+            nav a {
+                margin: 0 0.75rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .bottle {
+                height: 40vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Coca-Cola</a>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Taste the Feeling</h1>
+            <div class="bottle-container" id="bottle-container">
+                <img src="https://i.ibb.co/4T2W2yL/coca-cola-bottle.png" alt="Coca-Cola Bottle" class="bottle">
+                <img src="https://i.ibb.co/6Y4nYfC/coca-cola-label.png" alt="Coca-Cola Label" class="bottle-label">
+                <img src="https://i.ibb.co/0Q0L4J0/coca-cola-cap.png" alt="Coca-Cola Cap" class="bottle-cap">
+            </div>
+            <a href="#" class="cta-button" id="cta-button">Taste the Coke Now</a>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story">
+        <div class="story-content fade-in">
+            <h2>The Original Taste</h2>
+            <p>Since 1886, Coca-Cola has been refreshing the world with its unique, iconic taste. Our secret formula has remained unchanged for over a century, delivering the same crisp, satisfying experience that has made us the world's most beloved beverage.</p>
+            <p>Each bottle of Coke represents more than just a drink—it's a moment of refreshment, a spark of happiness, and a taste of nostalgia that connects people across generations.</p>
+            
+            <div class="product-showcase">
+                <div class="product-image">
+                    <img src="https://images.pexels.com/photos/3819969/pexels-photo-3819969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Coca-Cola Zero Sugar">
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 3rem;">Coca-Cola Zero Sugar</h2>
+            <p>Enjoy the great taste of Coca-Cola with zero sugar. Our specially formulated blend delivers the refreshing taste you love without the calories. Perfect for those looking to reduce sugar intake while still enjoying the iconic Coca-Cola experience.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="contact-content fade-in">
+            <h2>Find Your Refreshment</h2>
+            <a href="#" class="store-locator">
+                <i class="fas fa-map-marker-alt"></i> Find Coca-Cola Near You
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 The Coca-Cola Company. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Bottle glow effect
+        const bottleContainer = document.getElementById('bottle-container');
+        const ctaButton = document.getElementById('cta-button');
+        
+        // Create audio element for the fizz sound
+        const fizzSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-bubble-pop-up-1185.mp3');
+        fizzSound.volume = 0.3;
+        
+        // Function to trigger the glow effect
+        function triggerGlow() {
+            bottleContainer.classList.add('glow');
+            fizzSound.play();
+            
+            setTimeout(() => {
+                bottleContainer.classList.remove('glow');
+            }, 800);
+        }
+        
+        // Add click event to bottle
+        bottleContainer.addEventListener('click', triggerGlow);
+        
+        // Add click event to CTA button
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            triggerGlow();
+            
+            // Scroll to story section after a brief delay
+            setTimeout(() => {
+                document.querySelector('.story').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            }, 500);
+        });
+        
+        // Scroll animation for story and contact sections
+        function checkScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Initial check on load
+        window.addEventListener('load', checkScroll);
+        // Check on scroll
+        window.addEventListener('scroll', checkScroll);
+    </script>
+</body>
+</html>
